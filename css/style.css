@@ -404,10 +404,17 @@ a {
   border: 1px solid var(--line);
 }
 
-.publication-visual img {
+.publication-visual img,
+.publication-visual canvas {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.publication-visual-pdf {
+  color: var(--navy-soft);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 .publication-card h3 {

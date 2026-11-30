@@ -4,6 +4,9 @@ const navAnchors = [...document.querySelectorAll(".nav-links a")];
 const inPageNavAnchors = navAnchors.filter((anchor) => anchor.getAttribute("href")?.startsWith("#"));
 const publicationList = document.querySelector("#publication-list");
 const newsList = document.querySelector("#news-list");
+const pdfJsPackage = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/";
+const pdfJsBuild = `${pdfJsPackage}legacy/build/`;
+let pdfJsLibrary;
 
 navToggle?.addEventListener("click", () => {
   const isOpen = navToggle.getAttribute("aria-expanded") === "true";
@@ -35,6 +38,77 @@ function renderAuthors(authors) {
   return container;
 }
 
+async function renderPublicationPdf(link) {
+  let loadingTask;
+
+  try {
+    pdfJsLibrary ??= import(`${pdfJsBuild}pdf.min.mjs`).then((library) => {
+      library.GlobalWorkerOptions.workerSrc = `${pdfJsBuild}pdf.worker.min.mjs`;
+      return library;
+    });
+    const library = await pdfJsLibrary;
+    loadingTask = library.getDocument({
+      url: link.href,
+      cMapUrl: `${pdfJsPackage}cmaps/`,
+      cMapPacked: true,
+      standardFontDataUrl: `${pdfJsPackage}standard_fonts/`,
+      wasmUrl: `${pdfJsPackage}wasm/`,
+    });
+
+    const pdf = await loadingTask.promise;
+    const page = await pdf.getPage(1);
+    const original = page.getViewport({ scale: 1 });
+    const scale = 840 / Math.max(original.width, original.height);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+
+    await page.render({ canvas, viewport }).promise;
+    link.replaceChildren(canvas);
+  } catch {
+    // The direct PDF link is available even when the preview cannot render.
+  } finally {
+    if (loadingTask) await loadingTask.destroy().catch(() => {});
+  }
+}
+
+const pdfFigureObserver = new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    observer.unobserve(entry.target);
+    renderPublicationPdf(entry.target);
+  }
+}, { rootMargin: "200px" });
+
+function createPublicationVisual(publication) {
+  const figureUrl = new URL(publication.image, document.baseURI);
+  const isPdf = /\.pdf$/i.test(figureUrl.pathname);
+  const description = publication.imageAlt || `Research figure for ${publication.title}`;
+  const visual = document.createElement("a");
+  visual.className = "publication-visual";
+  visual.href = isPdf ? figureUrl.href : publication.imageSource || figureUrl.href;
+  visual.target = "_blank";
+  visual.rel = "noopener noreferrer";
+
+  if (isPdf) {
+    visual.classList.add("publication-visual-pdf");
+    visual.textContent = "Open figure PDF";
+    visual.setAttribute("aria-label", `Open PDF: ${description}`);
+    pdfFigureObserver.observe(visual);
+    return visual;
+  }
+
+  const image = document.createElement("img");
+  image.alt = description;
+  image.loading = "lazy";
+  image.addEventListener("error", () => visual.remove(), { once: true });
+  image.src = figureUrl.href;
+  visual.append(image);
+  return visual;
+}
+
 function createPublicationCard(publication) {
   const article = document.createElement("article");
   article.className = "publication-card";
@@ -47,19 +121,7 @@ function createPublicationCard(publication) {
   content.className = "publication-content";
 
   if (publication.image) {
-    const visual = document.createElement("a");
-    visual.className = "publication-visual";
-    visual.href = publication.imageSource || publication.image;
-    visual.target = "_blank";
-    visual.rel = "noopener noreferrer";
-
-    const image = document.createElement("img");
-    image.alt = publication.imageAlt || `Research figure for ${publication.title}`;
-    image.loading = "lazy";
-    image.addEventListener("error", () => visual.remove(), { once: true });
-    image.src = publication.image;
-    visual.append(image);
-    content.append(visual);
+    content.append(createPublicationVisual(publication));
   }
 
   const details = document.createElement("div");
