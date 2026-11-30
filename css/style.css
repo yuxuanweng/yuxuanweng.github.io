@@ -344,6 +344,11 @@ a {
   font-size: 0.82rem;
 }
 
+.profile-label,
+.profile-rule,
+.profile-note {
+  display: none;
+}
 .content-section {
   padding-block: clamp(5.5rem, 9vw, 8rem);
   border-top: 1px solid var(--line);
