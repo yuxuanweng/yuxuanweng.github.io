@@ -1,6 +1,7 @@
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 const navAnchors = [...document.querySelectorAll(".nav-links a")];
+const inPageNavAnchors = navAnchors.filter((anchor) => anchor.getAttribute("href")?.startsWith("#"));
 const publicationList = document.querySelector("#publication-list");
 const newsList = document.querySelector("#news-list");
 
@@ -113,6 +114,8 @@ function createNewsItem(item) {
 }
 
 async function loadPublications() {
+  if (!publicationList) return;
+
   try {
     const response = await fetch("data/publications.json");
     if (!response.ok) throw new Error("Publication data could not be loaded.");
@@ -128,6 +131,8 @@ async function loadPublications() {
 }
 
 async function loadNews() {
+  if (!newsList) return;
+
   try {
     const response = await fetch("data/news.json");
     if (!response.ok) throw new Error("News data could not be loaded.");
@@ -150,7 +155,7 @@ const sectionObserver = new IntersectionObserver(
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
     if (!visibleEntry) return;
-    navAnchors.forEach((anchor) => {
+    inPageNavAnchors.forEach((anchor) => {
       anchor.classList.toggle("active", anchor.getAttribute("href") === `#${visibleEntry.target.id}`);
     });
   },
@@ -158,6 +163,31 @@ const sectionObserver = new IntersectionObserver(
 );
 
 sections.forEach((section) => sectionObserver.observe(section));
-document.querySelector("#current-year").textContent = new Date().getFullYear();
+document.querySelector("#current-year")?.replaceChildren(String(new Date().getFullYear()));
+
+async function initCVPage() {
+  const card = document.querySelector("#cv-card");
+  if (!card) return;
+
+  const source = card.dataset.cvSource;
+  const status = document.querySelector("#cv-status");
+  const actions = document.querySelector("#cv-actions");
+  const viewer = document.querySelector("#cv-viewer");
+
+  try {
+    const response = await fetch(source, { method: "HEAD" });
+    if (!response.ok) return;
+
+    viewer.data = source;
+    viewer.classList.add("ready");
+    actions.hidden = false;
+    status.textContent = "View the CV below, open it in a new tab, or download the PDF.";
+  } catch (error) {
+    // Keep the upload instructions visible until the CV file is available.
+  }
+}
+
 loadPublications();
 loadNews();
+initCVPage();
+
