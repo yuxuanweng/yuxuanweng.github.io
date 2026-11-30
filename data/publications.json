@@ -4,7 +4,7 @@
     "title": "VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals",
     "authors": ["Yuxuan Weng", "Wenhan Luo", "Qijia Shao"],
     "venue": "NeurIPS, 2026",
-    "image": "assets/publications/vcr-overview.webp",
+    "image": "assets/publications/Overview_cam.pdf",
     "imageAlt": "VCR framework overview showing the orthogonal tokenizer, missing-aware backbone, and masked token reconstruction",
     "imageSource": "assets/publications/Overview_cam.pdf",
     "links": [
