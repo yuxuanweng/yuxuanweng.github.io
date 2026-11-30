@@ -333,12 +333,6 @@ a {
   line-height: 1.12;
 }
 
-.section-heading p:not(.section-number) {
-  max-width: 640px;
-  margin: 0.75rem 0 0;
-  color: var(--muted);
-}
-
 .section-link {
   margin-top: 0.45rem;
   white-space: nowrap;
@@ -687,10 +681,6 @@ a {
 .section-heading.inverted h2,
 .section-heading.inverted .section-number {
   color: var(--white);
-}
-
-.section-heading.inverted p:not(.section-number) {
-  color: #b7c9dc;
 }
 
 .football-card {
