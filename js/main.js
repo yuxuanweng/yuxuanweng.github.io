@@ -137,6 +137,7 @@ function createPublicationCard(publication) {
 
   const links = document.createElement("div");
   links.className = "publication-links";
+  links.classList.toggle("publication-links-stacked", Boolean(publication.stackLinks));
   publication.links.forEach((link) => {
     const anchor = document.createElement("a");
     anchor.href = link.url;

@@ -7,8 +7,10 @@
     "image": "assets/publications/Overview_cam.pdf",
     "imageAlt": "VCR framework overview showing the orthogonal tokenizer, missing-aware backbone, and masked token reconstruction",
     "imageSource": "assets/publications/Overview_cam.pdf",
+    "stackLinks": true,
     "links": [
-      { "label": "Paper", "url": "https://openreview.net/pdf?id=5BWCy21RFh" }
+      { "label": "Paper", "url": "https://openreview.net/pdf?id=5BWCy21RFh" },
+      { "label": "GitHub", "url": "https://github.com/yuxuanweng/VCR" }
     ]
   },
   {
