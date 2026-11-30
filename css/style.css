@@ -169,9 +169,9 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 390px);
   gap: clamp(3rem, 8vw, 7.5rem);
-  align-items: center;
-  min-height: calc(100vh - 74px);
-  padding-block: clamp(4.5rem, 9vw, 8rem);
+  align-items: stretch;
+  min-height: auto;
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
 
 .eyebrow,
