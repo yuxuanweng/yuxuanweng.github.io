@@ -6,7 +6,7 @@
     "venue": "NeurIPS, 2026",
     "image": "assets/publications/vcr-overview.webp",
     "imageAlt": "VCR framework overview showing the orthogonal tokenizer, missing-aware backbone, and masked token reconstruction",
-    "imageSource": "assets/publications/vcr-overview.pdf",
+    "imageSource": "assets/publications/Overview_cam.pdf",
     "links": [
       { "label": "Paper", "url": "https://openreview.net/pdf?id=5BWCy21RFh" }
     ]
