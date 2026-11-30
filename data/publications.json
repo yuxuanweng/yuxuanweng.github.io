@@ -4,9 +4,9 @@
     "title": "VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals",
     "authors": ["Yuxuan Weng", "Wenhan Luo", "Qijia Shao"],
     "venue": "NeurIPS, 2026",
-    "visualLabel": "VCR",
-    "image": null,
-    "imageAlt": "Overview of the VCR framework",
+    "image": "assets/vcr-overview.webp",
+    "imageAlt": "VCR framework overview showing the orthogonal tokenizer, missing-aware backbone, and masked token reconstruction",
+    "imageSource": "https://arxiv.org/html/2605.18837v1#S2.F2",
     "links": [
       { "label": "Paper", "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/155491" }
     ]
@@ -16,9 +16,6 @@
     "title": "Rising from Pieces: Effective Inference at the Edge via Robust Split ML",
     "authors": ["Yuxuan Weng", "Tianyue Zheng", "Zhe Chen", "Menglan Hu", "Jun Luo"],
     "venue": "IEEE Transactions on Mobile Computing, 2025",
-    "visualLabel": "Axolotl",
-    "image": null,
-    "imageAlt": "Overview of the Axolotl system",
     "links": [
       { "label": "Paper", "url": "https://tianyuez.github.io/pubs/axolotl.pdf" }
     ]
@@ -28,9 +25,6 @@
     "title": "FM-Fi 2.0: Foundation Model for Cross-Modal Multi-Person Human Activity Recognition",
     "authors": ["Yuxuan Weng", "Tianyue Zheng", "Yanbing Yang", "Jun Luo"],
     "venue": "IEEE Transactions on Mobile Computing, 2025",
-    "visualLabel": "FM-Fi 2.0",
-    "image": null,
-    "imageAlt": "Overview of the FM-Fi 2.0 framework",
     "links": [
       { "label": "Paper", "url": "https://tianyuez.github.io/pubs/fm-fi2.pdf" }
     ]
@@ -40,9 +34,6 @@
     "title": "Large Model for Small Data: Foundation Model for Cross-Modal RF Human Activity Recognition",
     "authors": ["Yuxuan Weng", "Guoquan Wu", "Tianyue Zheng", "Yanbing Yang", "Jun Luo"],
     "venue": "ACM SenSys, 2024",
-    "visualLabel": "FM-Fi",
-    "image": null,
-    "imageAlt": "Overview of the FM-Fi framework",
     "links": [
       { "label": "Paper", "url": "https://arxiv.org/abs/2410.19766" },
       { "label": "DOI", "url": "https://doi.org/10.1145/3666025.3699349" }

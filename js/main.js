@@ -43,25 +43,23 @@ function createPublicationCard(publication) {
   year.className = "publication-year";
   year.textContent = publication.year;
 
-  const visual = document.createElement("div");
-  visual.className = "publication-visual";
-
-  const createPlaceholder = () => {
-    const placeholder = document.createElement("div");
-    placeholder.className = "publication-image-placeholder";
-    placeholder.textContent = publication.visualLabel || publication.year;
-    return placeholder;
-  };
+  const content = document.createElement("div");
+  content.className = "publication-content";
 
   if (publication.image) {
+    const visual = document.createElement("a");
+    visual.className = "publication-visual";
+    visual.href = publication.imageSource || publication.image;
+    visual.target = "_blank";
+    visual.rel = "noopener noreferrer";
+
     const image = document.createElement("img");
-    image.src = publication.image;
     image.alt = publication.imageAlt || `Research figure for ${publication.title}`;
     image.loading = "lazy";
-    image.addEventListener("error", () => visual.replaceChildren(createPlaceholder()), { once: true });
+    image.addEventListener("error", () => visual.remove(), { once: true });
+    image.src = publication.image;
     visual.append(image);
-  } else {
-    visual.append(createPlaceholder());
+    content.append(visual);
   }
 
   const details = document.createElement("div");
@@ -73,6 +71,7 @@ function createPublicationCard(publication) {
   venue.className = "publication-venue";
   venue.textContent = publication.venue;
   details.append(venue);
+  content.append(details);
 
   const links = document.createElement("div");
   links.className = "publication-links";
@@ -85,7 +84,7 @@ function createPublicationCard(publication) {
     links.append(anchor);
   });
 
-  article.append(year, visual, details, links);
+  article.append(year, content, links);
   return article;
 }
 
