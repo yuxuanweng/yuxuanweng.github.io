@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026.05",
+    "text": "Our paper VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals is available on arXiv.",
+    "link": {
+      "label": "Paper",
+      "url": "https://arxiv.org/abs/2605.18837"
+    }
+  },
+  {
+    "date": "2026.01",
+    "text": "FM-Fi 2.0 was published in IEEE Transactions on Mobile Computing.",
+    "link": {
+      "label": "Paper",
+      "url": "https://tianyuez.github.io/pubs/fm-fi2.pdf"
+    }
+  },
+  {
+    "date": "2024.11",
+    "text": "Our paper FM-Fi was presented at ACM SenSys 2024.",
+    "link": {
+      "label": "Paper",
+      "url": "https://arxiv.org/abs/2410.19766"
+    }
+  }
+]

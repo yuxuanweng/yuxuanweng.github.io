@@ -2,6 +2,7 @@ const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 const navAnchors = [...document.querySelectorAll(".nav-links a")];
 const publicationList = document.querySelector("#publication-list");
+const newsList = document.querySelector("#news-list");
 
 navToggle?.addEventListener("click", () => {
   const isOpen = navToggle.getAttribute("aria-expanded") === "true";
@@ -41,6 +42,27 @@ function createPublicationCard(publication) {
   year.className = "publication-year";
   year.textContent = publication.year;
 
+  const visual = document.createElement("div");
+  visual.className = "publication-visual";
+
+  const createPlaceholder = () => {
+    const placeholder = document.createElement("div");
+    placeholder.className = "publication-image-placeholder";
+    placeholder.textContent = publication.visualLabel || publication.year;
+    return placeholder;
+  };
+
+  if (publication.image) {
+    const image = document.createElement("img");
+    image.src = publication.image;
+    image.alt = publication.imageAlt || `Research figure for ${publication.title}`;
+    image.loading = "lazy";
+    image.addEventListener("error", () => visual.replaceChildren(createPlaceholder()), { once: true });
+    visual.append(image);
+  } else {
+    visual.append(createPlaceholder());
+  }
+
   const details = document.createElement("div");
   const title = document.createElement("h3");
   title.textContent = publication.title;
@@ -62,7 +84,31 @@ function createPublicationCard(publication) {
     links.append(anchor);
   });
 
-  article.append(year, details, links);
+  article.append(year, visual, details, links);
+  return article;
+}
+
+function createNewsItem(item) {
+  const article = document.createElement("article");
+  article.className = "news-item";
+
+  const date = document.createElement("p");
+  date.className = "news-date";
+  date.textContent = item.date;
+
+  const content = document.createElement("p");
+  content.append(document.createTextNode(item.text));
+  if (item.link) {
+    content.append(document.createTextNode(" "));
+    const link = document.createElement("a");
+    link.href = item.link.url;
+    link.textContent = item.link.label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    content.append(link);
+  }
+
+  article.append(date, content);
   return article;
 }
 
@@ -78,6 +124,21 @@ async function loadPublications() {
     message.className = "error-message";
     message.textContent = "Open this template through a local server or GitHub Pages to load the publication list.";
     publicationList.replaceChildren(message);
+  }
+}
+
+async function loadNews() {
+  try {
+    const response = await fetch("data/news.json");
+    if (!response.ok) throw new Error("News data could not be loaded.");
+
+    const news = await response.json();
+    newsList.replaceChildren(...news.map(createNewsItem));
+  } catch (error) {
+    const message = document.createElement("p");
+    message.className = "error-message";
+    message.textContent = "News updates are temporarily unavailable.";
+    newsList.replaceChildren(message);
   }
 }
 
@@ -99,3 +160,4 @@ const sectionObserver = new IntersectionObserver(
 sections.forEach((section) => sectionObserver.observe(section));
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 loadPublications();
+loadNews();
