@@ -701,7 +701,6 @@ a {
 }
 
 .football-card p {
-  max-width: 560px;
   margin: 0.65rem 0 0;
   color: var(--muted);
 }
