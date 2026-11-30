@@ -3,19 +3,19 @@
     "year": "2026",
     "title": "VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals",
     "authors": ["Yuxuan Weng", "Wenhan Luo", "Qijia Shao"],
-    "venue": "arXiv preprint, 2026",
+    "venue": "NeurIPS, 2026",
     "visualLabel": "VCR",
     "image": null,
     "imageAlt": "Overview of the VCR framework",
     "links": [
-      { "label": "Paper", "url": "https://arxiv.org/abs/2605.18837" }
+      { "label": "Paper", "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/155491" }
     ]
   },
   {
-    "year": "2026",
+    "year": "2025",
     "title": "Rising from Pieces: Effective Inference at the Edge via Robust Split ML",
     "authors": ["Yuxuan Weng", "Tianyue Zheng", "Zhe Chen", "Menglan Hu", "Jun Luo"],
-    "venue": "IEEE Transactions on Mobile Computing, 2026",
+    "venue": "IEEE Transactions on Mobile Computing, 2025",
     "visualLabel": "Axolotl",
     "image": null,
     "imageAlt": "Overview of the Axolotl system",
@@ -24,10 +24,10 @@
     ]
   },
   {
-    "year": "2026",
+    "year": "2025",
     "title": "FM-Fi 2.0: Foundation Model for Cross-Modal Multi-Person Human Activity Recognition",
     "authors": ["Yuxuan Weng", "Tianyue Zheng", "Yanbing Yang", "Jun Luo"],
-    "venue": "IEEE Transactions on Mobile Computing, 2026",
+    "venue": "IEEE Transactions on Mobile Computing, 2025",
     "visualLabel": "FM-Fi 2.0",
     "image": null,
     "imageAlt": "Overview of the FM-Fi 2.0 framework",
