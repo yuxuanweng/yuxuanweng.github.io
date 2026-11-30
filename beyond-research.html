@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -45,6 +47,29 @@
           <h1 id="football-title">Football</h1>
           <p>I enjoy playing football and following the game in my free time. I'm a huge FC Barcelona fan.</p>
         </div>
+
+        {%- assign football_directory = "/assets/football/" -%}
+        {%- assign photo_extensions = ".avif,.gif,.jpeg,.jpg,.png,.webp" | split: "," -%}
+        {%- assign static_files = site.static_files | sort: "name" -%}
+        {%- capture football_photos -%}
+          {%- for file in static_files -%}
+            {%- assign photo_path = football_directory | append: file.name -%}
+            {%- assign extension = file.extname | downcase -%}
+            {%- if file.path == photo_path and photo_extensions contains extension -%}
+              {%- assign filename = file.name | url_encode | replace: "+", "%20" -%}
+              {%- assign photo_url = football_directory | append: filename | relative_url -%}
+              {%- assign photo_alt = file.basename | replace: "-", " " | replace: "_", " " -%}
+              <li>
+                <img src="{{ photo_url | escape }}" alt="{{ photo_alt | escape }}" loading="lazy" decoding="async" />
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {% if football_photos != empty %}
+          <ul class="football-gallery" aria-label="Football photos" role="list">
+            {{ football_photos }}
+          </ul>
+        {% endif %}
       </section>
     </main>
 
