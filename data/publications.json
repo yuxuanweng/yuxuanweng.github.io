@@ -1,5 +1,18 @@
 [
   {
+    "year": "2027",
+    "title": "What to Keep, What to Replace: Cross-Modal Dependency-Aware Augmentation for Wearable Contrastive Learning",
+    "authors": ["Yuxuan Weng", "Qijia Shao"],
+    "venue": "ICLR, 2027",
+    "image": "assets/publications/Overview_cam.pdf",
+    "imageAlt": "VCR framework overview showing the orthogonal tokenizer, missing-aware backbone, and masked token reconstruction",
+    "imageSource": "assets/publications/system_design_ReWeave.pdf",
+    "stackLinks": true,
+    "links": [
+      { "label": "Paper", "url": "https://openreview.net/forum?id=BWIuBZ3JpX&referrer=%5BAuthor%20Console%5D" }
+    ]
+  },
+  {
     "year": "2026",
     "title": "VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals",
     "authors": ["Yuxuan Weng", "Wenhan Luo", "Qijia Shao"],
