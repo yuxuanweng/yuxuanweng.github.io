@@ -4,7 +4,7 @@
     "title": "What to Keep, What to Replace: Cross-Modal Dependency-Aware Augmentation for Wearable Contrastive Learning",
     "authors": ["Yuxuan Weng", "Qijia Shao"],
     "venue": "ICLR, 2027",
-    "image": "assets/publications/Overview_cam.pdf",
+    "image": "assets/publications/system_design_ReWeave.pdf",
     "imageAlt": "VCR framework overview showing the orthogonal tokenizer, missing-aware backbone, and masked token reconstruction",
     "imageSource": "assets/publications/system_design_ReWeave.pdf",
     "stackLinks": true,
